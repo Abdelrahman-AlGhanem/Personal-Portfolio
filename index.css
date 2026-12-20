@@ -1902,17 +1902,18 @@ section[id] { scroll-margin-top: 20px; }
 /* ================================================================================================================================================== */
 @media (max-width: 850px) {
     nav {
-        justify-content: space-between;
+        justify-content: center;
         padding: 10px 20px;
     }
 
+    .nav-right,
     .nav-links {
         display: none !important;
     }
 
     .logo {
-        text-align: left;
-        width: auto;
+        text-align: center;
+        width: 100%;
     }
 
     .form-group {
