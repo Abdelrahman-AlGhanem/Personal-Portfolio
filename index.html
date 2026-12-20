@@ -36,9 +36,6 @@
                     <li><a href="#trainings">Trainings</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
-                <button id="themeToggle" class="theme-toggle-btn" type="button" aria-label="Toggle dark mode" title="Toggle theme">
-                    <i class="fas fa-moon"></i>
-                </button>
             </div>
         </nav>
     </header>
@@ -753,25 +750,39 @@ document.querySelectorAll('.secret-trigger').forEach(element => {
   <a href="#certifications">Certifications</a>
   <a href="#trainings">Trainings</a>
   <a href="#contact">Contact</a>
+  <div class="fab-divider"></div>
+  <button id="themeToggle" class="fab-theme-toggle" type="button" aria-label="Toggle dark mode">
+    <span class="fab-theme-label">
+      <i class="fas fa-moon"></i>
+      <span class="fab-theme-text">Dark Mode</span>
+    </span>
+    <span class="fab-switch" aria-hidden="true"></span>
+  </button>
 </div>
 <script>
-  // Theme Switcher (Default: Light Mode)
+  // Theme Switcher inside Floating Menu (Default: Light Mode)
   const themeToggleBtn = document.getElementById('themeToggle');
-  const themeIcon = themeToggleBtn.querySelector('i');
+  const themeIcon = themeToggleBtn.querySelector('.fab-theme-label i');
+  const themeText = themeToggleBtn.querySelector('.fab-theme-text');
 
   function applyTheme(theme) {
     if (theme === 'dark') {
       document.documentElement.setAttribute('data-theme', 'dark');
       themeIcon.className = 'fas fa-sun';
+      themeText.textContent = 'Light Mode';
     } else {
       document.documentElement.removeAttribute('data-theme');
       themeIcon.className = 'fas fa-moon';
+      themeText.textContent = 'Dark Mode';
     }
   }
 
+  // Always opens in Light Mode by default unless user explicitly switched
   const savedTheme = localStorage.getItem('portfolio-theme');
   if (savedTheme === 'dark') {
     applyTheme('dark');
+  } else {
+    applyTheme('light');
   }
 
   themeToggleBtn.addEventListener('click', () => {
@@ -781,24 +792,18 @@ document.querySelectorAll('.secret-trigger').forEach(element => {
     localStorage.setItem('portfolio-theme', nextTheme);
   });
 
-  // Floating Navigation Menu
+  // Floating Navigation Menu (Visible from the first page on all screens)
   const fab = document.getElementById('fab');
   const menu = document.getElementById('fabMenu');
   const links = menu.querySelectorAll('a');
-  const hero = document.querySelector('#home') || document.querySelector('header') || document.querySelector('section');
   const sections = [...document.querySelectorAll('section[id]')];
-  const isMobile = () => window.matchMedia('(max-width: 768px)').matches;
-
-  new IntersectionObserver(([e]) => {
-    fab.classList.toggle('show', !e.isIntersecting);
-    if (e.isIntersecting && !isMobile()) menu.classList.remove('open');
-  }).observe(hero);
 
   fab.addEventListener('click', () => menu.classList.toggle('open'));
   links.forEach(l => l.addEventListener('click', () => menu.classList.remove('open')));
   document.addEventListener('click', e => {
     if (!menu.contains(e.target) && !fab.contains(e.target)) menu.classList.remove('open');
   });
+
   function updateActive() {
     const line = window.innerHeight * 0.35;
     let current = sections[0];
